@@ -14,7 +14,7 @@ end
 
 Function headers start with the `fn` keyword and the body ends with the `end` keyword.
 
-You'll notice that we don't have parentheses in the function header. Orange doesn't use parentheses in the syntax function definitions.
+You'll notice that we don't have parentheses in the function header. Orange doesn't use parentheses in the syntax of function definitions.
 
 Variables are declared using the `let` keyword. We can perform basic arithmetic and assign values with familiar expression syntax from other languages.
 
@@ -97,13 +97,51 @@ end
 
 ## Types
 
-Let us make a linked list now. The linked list will contain integers.
+Apart from the builtin types, Orange lets us make our own types using the `type` keyword.
 
 ```ts
-type Int_node
-    let data int
-    let next &Int_node  // fields can be self-referential!
+type ComplexInt
+    let real int
+    let imag int
+end
+
+fn main
+    let c ComplexInt
+    c.real = 5
+    c.imag = 7
+
+    println(c.real)  // 5
+    println(c.imag)  // 7
 end
 ```
 
-Types in Orange are created using the `type` keyword. Types can have fields defined by the `let` keyword.
+Here, we have created a `ComplexInt` type with two fields - `real` and `imag`. Fields are accessible using the dot `.` operator. Types defined in Orange can have fields that use any type. Even the type itself.
+
+```ts
+type IntNode
+    let data int
+    let next &IntNode
+end
+```
+
+As a bonus, the dot `.` operator can also be used on a pointer to a type as well.
+
+```ts
+type IntNode
+    let data int
+    let next &IntNode
+end
+
+fn main
+    let node IntNode
+    let node_ref &IntNode
+
+    node_ref = &node
+    node_ref.data = 15
+
+    println(node.data)  // 15
+end
+```
+
+Here, we have created two variables `node` and `node_ref` of types `IntNode` and `&IntNode` respectively. Then, because we set `node_ref` to point to `node`, we can modify the contents of `node` through `node_ref`. We can see that accessing the `data` field of `node_ref` requires the same dot operator - `node_ref.data`.
+
