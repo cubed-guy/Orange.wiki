@@ -33,7 +33,7 @@ fn main
 end
 ```
 
-You would also notice that the `print` and `println` functions can take integers or strings as their arguments. This is called **polymorphism**, a concept we will see more of in the language. The compiler internally creates a new instance of the function for each type of argument passed to it.
+You would also notice that the `print` and `println` functions can take integers or strings as their arguments. This is called **polymorphism**, a concept we will see more of in the language later on. The compiler internally creates a new instance of the function for each type of argument passed to it.
 
 Here is the list of all the basic types that come with the language _(as of Feb 2024)_:
 - `int`  - A signed integer. Always takes up 4 bytes.
@@ -60,7 +60,7 @@ y = &x  // ERROR
 
 ## Functions
 
-Every good programming language needs to have functions for it to be useful for us mortals to be able to write maintainable code.
+Every good programming language needs to have functions so that us mere mortals can write maintainable code.
 
 ```ts
 fn double_it: int x -> int
@@ -144,4 +144,12 @@ end
 ```
 
 Here, we have created two variables `node` and `node_ref` of types `IntNode` and `&IntNode` respectively. Then, because we set `node_ref` to point to `node`, we can modify the contents of `node` through `node_ref`. We can see that accessing the `data` field of `node_ref` requires the same dot operator - `node_ref.data`.
+
+## The `alloc` function
+
+If you have dealt with linked lists in a low-level language like C before, you will know that they are useful only when coupled with the use of dynamic memory allocation.
+
+Dynamic memory allocation is a way to hold onto some memory for an arbitrary amount of time. This is unlike regular variables in a function which go away after the return statement.
+
+In Orange, dynamic memory allocation is done using the `alloc` and `free` functions.
 
